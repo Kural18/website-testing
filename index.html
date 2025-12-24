@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Website Tester</title>
+</head>
+<body>
+  <h2>Website Tester</h2>
+
+  <input id="url" placeholder="https://example.com" style="width:300px" />
+  <button onclick="test()">Test</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    async function test() {
+      const url = document.getElementById("url").value;
+
+      const res = await fetch("http://localhost:8080/analyze", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ url: url })
+      });
+
+      const data = await res.json();
+      document.getElementById("output").innerText =
+        JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
